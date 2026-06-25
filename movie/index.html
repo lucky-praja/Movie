@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    text-align: center;
+    margin: 0;
+    padding: 30px;
+    color: white;
+}
+
+h1{
+    margin-bottom: 20px;
+    font-size: 40px;
+}
+
+input{
+    width: 300px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+button{
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: orangered;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: orangered;
+    transform: translateY(-2px);
+}
+
+.movie{
+    width: 400px;
+    margin: 30px auto;
+    background: white;
+    color: black;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: 0.4s;
+}
+
+.movie:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.movie img{
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+.movie h2{
+    margin: 15px 10px;
+    color: #243b55;
+}
+
+.movie p{
+    padding: 0 15px 15px;
+    line-height: 1.5;
+}
+    
+   </style>
+</head>
+<body>
+    <h1>Movie Name</h1>
+    <input type="text" id="movie-input" placeholder="Search Movie Name">
+    <button onclick="Searching()">Search Movie</button>
+    <div class="movie" id="counter"></div>
+    <script>
+        async function getMovie(moviename) {
+            //await-await return promises whether it take time or lesstime but it completed 
+            let url=`https://www.omdbapi.com/?t=${moviename}&apikey=3cfa0691`
+            try{
+                let response=await  fetch(url)
+                let data=await  response.json()
+                console.log(data)
+                if(data.Response=="True"){
+                    const counter=document.getElementById("counter")
+                    counter.innerHTML=`
+                    <img src="${data.Poster} " style="width:100%;height:200px;object-fit:cover">
+                    <h2> ${data.Title}</h2>
+                    <p>${data.Year}</p>
+                    <p>${data.Plot}</p>
+                    `
+                    
+                }
+                else{
+                    alert("Movie NotFound")
+                }
+
+            }
+            catch(error){
+                console.log("error movie",error)
+
+            }
+           
+        }
+         getMovie()
+        function Searching(){
+            const moviename=document.getElementById("movie-input").value
+            if(moviename){
+                getMovie(moviename)
+            }
+
+        }
+        Searching()
+        
+    </script>
+</body>
+</html>
